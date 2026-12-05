@@ -11,4 +11,14 @@ def read_prices(path):
     return result
 
 print(read_prices("data/prices.csv"))
-    
+
+data = read_prices("data/prices.csv")
+
+def daily_returns(prices):
+    result = []
+    for i in range(1, len(prices)):
+        change = prices[i][1]/prices[i-1][1] - 1
+        result.append(change)
+    return result
+
+print(daily_returns(data))
