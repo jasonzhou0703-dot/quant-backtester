@@ -10,9 +10,6 @@ def read_prices(path):
             result.append((date,price))
     return result
 
-print(read_prices("data/prices.csv"))
-
-data = read_prices("data/prices.csv")
 
 def daily_returns(prices):
     result = []
@@ -21,7 +18,6 @@ def daily_returns(prices):
         result.append(change)
     return result
 
-print(daily_returns(data))
 
 
 def backtest_stop_rules(prices, stop_loss, take_profit):
@@ -49,5 +45,3 @@ def backtest_stop_rules(prices, stop_loss, take_profit):
         "profit_pct": profit_pct,
     }
 
-print(backtest_stop_rules(data, 0.02, 0.03))
-print(backtest_stop_rules(data, 0.30, 0.30))
